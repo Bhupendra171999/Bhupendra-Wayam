@@ -1,0 +1,403 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Bhupendra Kumar Wayam - Portfolio</title>
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Lucide Icons -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap');
+        body {
+            font-family: 'Inter', sans-serif;
+            background: linear-gradient(135deg, #f0f4f8, #e4e7eb);
+            color: #1f2937;
+        }
+        .dark body {
+            background: linear-gradient(135deg, #1f2937, #111827);
+            color: #d1d5db;
+        }
+        .hero-bg {
+            background: linear-gradient(45deg, #6366f1, #a855f7);
+            background-size: 200% 200%;
+            animation: gradient-shift 10s ease infinite;
+        }
+        @keyframes gradient-shift {
+            0% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+            100% { background-position: 0% 50%; }
+        }
+        .card {
+            background-color: #ffffff;
+            transition: all 0.3s ease-in-out;
+            box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1), 0 4px 6px -2px rgba(0, 0, 0, 0.05);
+        }
+        .dark .card {
+            background-color: #2d3748;
+            box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.3), 0 4px 6px -2px rgba(0, 0, 0, 0.2);
+        }
+        .btn-primary {
+            background: linear-gradient(45deg, #6366f1, #a855f7);
+            color: white;
+            transition: transform 0.2s ease-in-out;
+        }
+        .btn-primary:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 15px rgba(99, 102, 241, 0.3);
+        }
+        .btn-secondary {
+            background-color: transparent;
+            border: 2px solid #6366f1;
+            color: #6366f1;
+            transition: all 0.2s ease-in-out;
+        }
+        .btn-secondary:hover {
+            background-color: #6366f1;
+            color: white;
+        }
+        .dark .btn-secondary:hover {
+            background-color: #a855f7;
+            border-color: #a855f7;
+        }
+        .section-heading {
+            position: relative;
+            display: inline-block;
+        }
+        .section-heading::after {
+            content: '';
+            position: absolute;
+            left: 50%;
+            bottom: -8px;
+            transform: translateX(-50%);
+            width: 80px;
+            height: 4px;
+            background: linear-gradient(90deg, #6366f1, #a855f7);
+            border-radius: 9999px;
+        }
+        .testimonial-carousel::-webkit-scrollbar {
+            height: 8px;
+        }
+        .testimonial-carousel::-webkit-scrollbar-thumb {
+            background: #cbd5e0;
+            border-radius: 10px;
+        }
+        .dark .testimonial-carousel::-webkit-scrollbar-thumb {
+            background: #4a5568;
+        }
+    </style>
+</head>
+<body class="transition-colors duration-300">
+
+    <!-- Navigation Bar -->
+    <header class="bg-white dark:bg-gray-800 sticky top-0 z-50 shadow-md transition-colors duration-300">
+        <nav class="container mx-auto p-4 flex justify-between items-center">
+            <a href="#hero" class="text-2xl font-bold bg-clip-text text-transparent bg-gradient-to-r from-indigo-500 to-purple-500">Bhupendra K.W.</a>
+            <div class="space-x-6 hidden md:flex items-center">
+                <a href="#hero" class="text-gray-600 dark:text-gray-300 hover:text-indigo-600 dark:hover:text-purple-400 font-medium transition-colors duration-200">Home</a>
+                <a href="#about" class="text-gray-600 dark:text-gray-300 hover:text-indigo-600 dark:hover:text-purple-400 font-medium transition-colors duration-200">About</a>
+                <a href="#skills" class="text-gray-600 dark:text-gray-300 hover:text-indigo-600 dark:hover:text-purple-400 font-medium transition-colors duration-200">Skills</a>
+                <a href="#projects" class="text-gray-600 dark:text-gray-300 hover:text-indigo-600 dark:hover:text-purple-400 font-medium transition-colors duration-200">Projects</a>
+                <a href="#contact" class="text-gray-600 dark:text-gray-300 hover:text-indigo-600 dark:hover:text-purple-400 font-medium transition-colors duration-200">Contact</a>
+                <button id="theme-toggle" class="p-2 rounded-full text-gray-600 dark:text-gray-300 hover:bg-gray-100 dark:hover:bg-gray-700 transition-colors duration-200">
+                    <svg id="sun-icon" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-sun"><circle cx="12" cy="12" r="4"/><path d="M12 2v2"/><path d="M12 20v2"/><path d="m4.93 4.93 1.41 1.41"/><path d="m17.66 17.66 1.41 1.41"/><path d="M2 12h2"/><path d="M20 12h2"/><path d="m6.34 17.66-1.41 1.41"/><path d="m19.07 4.93-1.41 1.41"/></svg>
+                    <svg id="moon-icon" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-moon hidden"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/></svg>
+                </button>
+            </div>
+            <button id="menu-button" class="md:hidden p-2 rounded-lg text-gray-600 dark:text-gray-300 hover:bg-gray-100 dark:hover:bg-gray-700">
+                <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-menu"><line x1="4" x2="20" y1="12" y2="12"/><line x1="4" x2="20" y1="6" y2="6"/><line x1="4" x2="20" y1="18" y2="18"/></svg>
+            </button>
+        </nav>
+        <!-- Mobile Menu -->
+        <div id="mobile-menu" class="hidden md:hidden bg-white dark:bg-gray-800 p-4 shadow-inner">
+            <a href="#hero" class="block p-2 text-gray-600 dark:text-gray-300 hover:bg-gray-100 dark:hover:bg-gray-700 rounded-lg">Home</a>
+            <a href="#about" class="block p-2 text-gray-600 dark:text-gray-300 hover:bg-gray-100 dark:hover:bg-gray-700 rounded-lg">About</a>
+            <a href="#skills" class="block p-2 text-gray-600 dark:text-gray-300 hover:bg-gray-100 dark:hover:bg-gray-700 rounded-lg">Skills</a>
+            <a href="#projects" class="block p-2 text-gray-600 dark:text-gray-300 hover:bg-gray-100 dark:hover:bg-gray-700 rounded-lg">Projects</a>
+            <a href="#contact" class="block p-2 text-gray-600 dark:text-gray-300 hover:bg-gray-100 dark:hover:bg-gray-700 rounded-lg">Contact</a>
+        </div>
+    </header>
+
+    <main class="container mx-auto px-4 py-8">
+
+        <!-- Hero Section -->
+        <section id="hero" class="hero-bg flex flex-col md:flex-row items-center justify-center min-h-[calc(100vh-64px)] text-center md:text-left rounded-3xl p-8 md:p-16 text-white overflow-hidden">
+            <div class="order-2 md:order-1 flex-1 space-y-4">
+                <p class="text-xl font-semibold animate-fade-in">Hello, I'm</p>
+                <h1 class="text-4xl md:text-6xl font-extrabold leading-tight animate-fade-in-up">Bhupendra Kumar Wayam</h1>
+                <p class="text-lg md:text-xl font-light mt-4 animate-fade-in-up delay-100">Highly accomplished and results-driven Data Analyst with 3+ years of experience specializing in Power BI development, SQL database management, and advanced Excel.</p>
+                <div class="mt-8 flex justify-center md:justify-start space-x-4 animate-fade-in-up delay-200">
+                    <a href="#contact" class="px-6 py-3 btn-primary rounded-full font-bold shadow-lg">Get in Touch</a>
+                    <a href="#projects" class="px-6 py-3 btn-secondary rounded-full font-bold shadow-lg">View Projects</a>
+                </div>
+            </div>
+            <div class="order-1 md:order-2 flex-1 relative w-64 h-64 md:w-96 md:h-96 mt-8 md:mt-0">
+                <div class="absolute inset-0 bg-white opacity-20 rounded-full blur-xl animate-pulse"></div>
+                <img src="https://placehold.co/400x400/b8c3d9/ffffff?text=Bhupendra+K.W." alt="Bhupendra Kumar Wayam" class="relative rounded-full w-full h-full object-cover shadow-2xl border-4 border-white transform hover:scale-105 transition-transform duration-300">
+            </div>
+        </section>
+
+        <!-- About Me Section -->
+        <section id="about" class="py-20 md:py-24">
+            <h2 class="text-4xl font-bold text-center mb-16 section-heading mx-auto">About Me</h2>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+                <!-- Summary Card -->
+                <div class="card p-8 rounded-xl shadow-lg border border-gray-200 dark:border-gray-700 col-span-1 md:col-span-2 lg:col-span-3">
+                    <h3 class="text-2xl font-bold text-transparent bg-clip-text bg-gradient-to-r from-indigo-500 to-purple-500 mb-4">Summary</h3>
+                    <p class="text-lg leading-relaxed text-gray-700 dark:text-gray-300">
+                        Highly accomplished and results-driven Data Analyst with 3+ years of experience specializing
+                        in Power BI development, SQL database management, and advanced Excel for MIS automation
+                        and reporting. Proven expertise in transforming raw data into actionable insights, designing robust
+                        KPI dashboards, and implementing data validation frameworks. Successfully delivered 99.9% data
+                        accuracy and reduced reporting errors by 75% through automation in government and skill
+                        development projects. Seeking a challenging role as a Power BI Developer, SQL Developer, Data
+                        Analyst, Business Analyst, or MIS Analyst to drive data-driven decision-making.
+                    </p>
+                </div>
+                
+                <!-- Education & Certifications Card -->
+                <div class="card p-8 rounded-xl shadow-lg border border-gray-200 dark:border-gray-700 col-span-1 md:col-span-2">
+                    <h3 class="text-2xl font-bold text-transparent bg-clip-text bg-gradient-to-r from-indigo-500 to-purple-500 mb-4">Education & Certifications</h3>
+                    <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+                        <div>
+                            <h4 class="text-xl font-bold mb-2">Education</h4>
+                            <div class="mb-4 text-gray-700 dark:text-gray-300">
+                                <p class="font-semibold">Bsc PCM Mathematical computer</p>
+                                <p>Barkatullah University, Bhopal</p>
+                                <p class="text-sm text-gray-500 dark:text-gray-400">Jan 2017 – Jan 2020</p>
+                            </div>
+                            <div class="text-gray-700 dark:text-gray-300">
+                                <p class="font-semibold">12th PCM</p>
+                                <p>Pragatisheel HR Sec School in Piplani, Bhopal</p>
+                                <p class="text-sm text-gray-500 dark:text-gray-400">Jun 2016 – Mar 2017</p>
+                            </div>
+                        </div>
+                        <div>
+                            <h4 class="text-xl font-bold mb-2">Certifications</h4>
+                            <ul class="list-disc list-inside space-y-1 text-gray-700 dark:text-gray-300">
+                                <li>Data Science NASSCOM | NASSCOM FutureSkills</li>
+                                <li>Operations (Professional Level) | NIRDPR</li>
+                                <li>Field Technician Computing and Peripherals | NSDC</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Technical Skills Card -->
+                <div class="card p-8 rounded-xl shadow-lg border border-gray-200 dark:border-gray-700 col-span-1 md:col-span-1">
+                    <h3 class="text-2xl font-bold text-transparent bg-clip-text bg-gradient-to-r from-indigo-500 to-purple-500 mb-4">Technical Skills</h3>
+                    <div class="space-y-4">
+                        <div class="flex items-center text-gray-700 dark:text-gray-300">
+                             <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-bar-chart-3 text-indigo-500 mr-3"><path d="M3 3v18h18"/><path d="M18 17V9"/><path d="M13 17V5"/><path d="M8 17v-3"/></svg>
+                            <span>Power BI, Excel, Data Visualization</span>
+                        </div>
+                        <div class="flex items-center text-gray-700 dark:text-gray-300">
+                            <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-database text-indigo-500 mr-3"><ellipse cx="12" cy="5" rx="9" ry="3"/><path d="M3 5V19A9 3 0 0 0 21 19V5"/><path d="M3 12A9 3 0 0 0 21 12"/></svg>
+                            <span>SQL, Microsoft SQL Server</span>
+                        </div>
+                        <div class="flex items-center text-gray-700 dark:text-gray-300">
+                            <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-git-branch text-indigo-500 mr-3"><path d="M6 3v12"/><path d="M18 3v12"/><path d="M6 18h12"/></svg>
+                            <span>MIS Automation, Data Validation</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Work Experience Card -->
+                <div class="card p-8 rounded-xl shadow-lg border border-gray-200 dark:border-gray-700 col-span-1 lg:col-span-3">
+                    <h3 class="text-2xl font-bold text-transparent bg-clip-text bg-gradient-to-r from-indigo-500 to-purple-500 mb-6">Work Experience</h3>
+                    <div class="space-y-6">
+                        <!-- Job 1 -->
+                        <div class="relative pl-8 border-l-2 border-indigo-500 dark:border-purple-400">
+                             <span class="absolute -left-2 top-0 bg-white dark:bg-gray-800 p-1 rounded-full text-indigo-500 dark:text-purple-400"><svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-briefcase"><rect width="20" height="14" x="2" y="7" rx="2" ry="2"/><path d="M16 21V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16"/></svg></span>
+                             <div class="flex flex-col md:flex-row justify-between items-start md:items-center">
+                                <h4 class="text-xl font-bold">Center Manager | Labournet Livelihood Foundation</h4>
+                                <span class="text-sm text-gray-500 dark:text-gray-400">July 2025 – Present</span>
+                            </div>
+                            <p class="text-sm italic text-gray-600 dark:text-gray-400 mb-2">Gandhidham, Gujarat</p>
+                            <ul class="list-disc list-inside space-y-1 text-gray-700 dark:text-gray-300">
+                                <li>Spearheaded the management of center operations for Corporate Social Responsibility (CSR) skill development initiatives.</li>
+                                <li>Oversaw end-to-end project execution, ensuring alignment with CSR objectives.</li>
+                                <li>Utilized data insights to monitor program reach, effectiveness, and identify areas for improvement.</li>
+                            </ul>
+                        </div>
+                         <!-- Job 2 -->
+                        <div class="relative pl-8 border-l-2 border-indigo-500 dark:border-purple-400">
+                             <span class="absolute -left-2 top-0 bg-white dark:bg-gray-800 p-1 rounded-full text-indigo-500 dark:text-purple-400"><svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-briefcase"><rect width="20" height="14" x="2" y="7" rx="2" ry="2"/><path d="M16 21V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16"/></svg></span>
+                             <div class="flex flex-col md:flex-row justify-between items-start md:items-center">
+                                <h4 class="text-xl font-bold">Center Manager | JSMIES</h4>
+                                <span class="text-sm text-gray-500 dark:text-gray-400">Jan 2025 – June 2025</span>
+                            </div>
+                            <p class="text-sm italic text-gray-600 dark:text-gray-400 mb-2">Ahmedabad, Gujarat</p>
+                            <ul class="list-disc list-inside space-y-1 text-gray-700 dark:text-gray-300">
+                                <li>Designed and implemented comprehensive MIS dashboards in Power BI to monitor key metrics.</li>
+                                <li>Automated student performance and attendance reports using advanced Excel and SQL.</li>
+                                <li>Developed and deployed a robust data validation framework.</li>
+                            </ul>
+                        </div>
+                         <!-- Job 3 -->
+                         <div class="relative pl-8 border-l-2 border-indigo-500 dark:border-purple-400">
+                             <span class="absolute -left-2 top-0 bg-white dark:bg-gray-800 p-1 rounded-full text-indigo-500 dark:text-purple-400"><svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-briefcase"><rect width="20" height="14" x="2" y="7" rx="2" ry="2"/><path d="M16 21V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16"/></svg></span>
+                             <div class="flex flex-col md:flex-row justify-between items-start md:items-center">
+                                <h4 class="text-xl font-bold">Center Head cum Q-Team Head | Filatex Fashions Limited</h4>
+                                <span class="text-sm text-gray-500 dark:text-gray-400">Sep 2024 – Jan 2025</span>
+                            </div>
+                            <p class="text-sm italic text-gray-600 dark:text-gray-400 mb-2">Navsari, Gujarat</p>
+                            <ul class="list-disc list-inside space-y-1 text-gray-700 dark:text-gray-300">
+                                <li>Developed interactive dashboards in Power BI and advanced Excel reports.</li>
+                                <li>Authored and executed complex SQL queries for regulatory reporting.</li>
+                                <li>Integrated HRMS and biometric systems for real-time tracking and automation.</li>
+                            </ul>
+                        </div>
+                        <!-- Job 4 -->
+                        <div class="relative pl-8 border-l-2 border-indigo-500 dark:border-purple-400">
+                             <span class="absolute -left-2 top-0 bg-white dark:bg-gray-800 p-1 rounded-full text-indigo-500 dark:text-purple-400"><svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-briefcase"><rect width="20" height="14" x="2" y="7" rx="2" ry="2"/><path d="M16 21V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16"/></svg></span>
+                            <div class="flex flex-col md:flex-row justify-between items-start md:items-center">
+                                <h4 class="text-xl font-bold">Center Manager | Joseph SriHarsha & Mary Indraja Educational Society</h4>
+                                <span class="text-sm text-gray-500 dark:text-gray-400">Apr 2023 – Aug 2024</span>
+                            </div>
+                            <p class="text-sm italic text-gray-600 dark:text-gray-400 mb-2">Ahmedabad, Gujarat</p>
+                            <ul class="list-disc list-inside space-y-1 text-gray-700 dark:text-gray-300">
+                                <li>Designed and created centralized SQL databases to efficiently manage candidate lifecycle data.</li>
+                                <li>Developed impactful Power BI dashboards for visualizations of targets and performance.</li>
+                                <li>Implemented automation solutions in Excel using macros for compliance documents.</li>
+                            </ul>
+                        </div>
+                        <!-- Job 5 -->
+                        <div class="relative pl-8 border-l-2 border-indigo-500 dark:border-purple-400">
+                             <span class="absolute -left-2 top-0 bg-white dark:bg-gray-800 p-1 rounded-full text-indigo-500 dark:text-purple-400"><svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-briefcase"><rect width="20" height="14" x="2" y="7" rx="2" ry="2"/><path d="M16 21V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16"/></svg></span>
+                            <div class="flex flex-col md:flex-row justify-between items-start md:items-center">
+                                <h4 class="text-xl font-bold">Data Analyst Intern | Joseph SriHarsha & Mary Indraja Educational Society</h4>
+                                <span class="text-sm text-gray-500 dark:text-gray-400">Jan 2022 – Apr 2023</span>
+                            </div>
+                            <p class="text-sm italic text-gray-600 dark:text-gray-400 mb-2">Hyderabad, Telangana</p>
+                            <ul class="list-disc list-inside space-y-1 text-gray-700 dark:text-gray-300">
+                                <li>Built interactive Power BI dashboards and performed advanced data cleaning and preprocessing.</li>
+                                <li>Developed and executed SQL queries to extract, filter, and join large datasets.</li>
+                                <li>Applied effective data storytelling techniques to present actionable insights.</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Projects Section -->
+        <section id="projects" class="py-20 md:py-24">
+            <h2 class="text-4xl font-bold text-center mb-16 section-heading mx-auto">Featured Projects</h2>
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8 max-w-6xl mx-auto">
+                <!-- Project 1: Data Science -->
+                <div class="card rounded-xl shadow-lg hover:shadow-2xl hover:scale-105 transition-all duration-300 overflow-hidden">
+                    <img src="https://placehold.co/600x300/e0e7ff/6366f1?text=Data+Analysis+Dashboard" alt="Data Science Project" class="w-full h-48 object-cover">
+                    <div class="p-6">
+                        <h3 class="text-xl font-bold text-gray-900 dark:text-gray-100 mb-2">Customer Churn Prediction Dashboard</h3>
+                        <p class="text-gray-600 dark:text-gray-400 text-sm mb-4">Developed a comprehensive dashboard using Power BI to visualize key metrics for customer churn. The project involved data cleaning and feature engineering to build a predictive model, which helped the client increase customer retention by 15% through targeted marketing campaigns.</p>
+                        <div class="flex items-center space-x-2">
+                             <a href="#" class="inline-block px-4 py-2 bg-indigo-50 dark:bg-gray-700 text-indigo-600 dark:text-purple-400 rounded-full text-sm font-semibold hover:bg-indigo-100 dark:hover:bg-gray-600 transition-colors duration-200">View Project</a>
+                        </div>
+                    </div>
+                </div>
+                <!-- Project 2: NGO/CSR -->
+                <div class="card rounded-xl shadow-lg hover:shadow-2xl hover:scale-105 transition-all duration-300 overflow-hidden">
+                    <img src="https://placehold.co/600x300/a78bfa/ffffff?text=CSR+Initiative" alt="NGO Project" class="w-full h-48 object-cover">
+                    <div class="p-6">
+                        <h3 class="text-xl font-bold text-gray-900 dark:text-gray-100 mb-2">Rural Sanitation & Hygiene Initiative</h3>
+                        <p class="text-gray-600 dark:text-gray-400 text-sm mb-4">Led a Corporate Social Responsibility (CSR) project in a rural community aimed at improving public health. The initiative involved on-the-ground community engagement, stakeholder collaboration, and project management to provide access to clean water and sanitation facilities for over 500 families.</p>
+                        <div class="flex items-center space-x-2">
+                            <a href="#" class="inline-block px-4 py-2 bg-indigo-50 dark:bg-gray-700 text-indigo-600 dark:text-purple-400 rounded-full text-sm font-semibold hover:bg-indigo-100 dark:hover:bg-gray-600 transition-colors duration-200">View Project</a>
+                        </div>
+                    </div>
+                </div>
+                <!-- Project 3: Power BI Dashboard -->
+                <div class="card rounded-xl shadow-lg hover:shadow-2xl hover:scale-105 transition-all duration-300 overflow-hidden">
+                    <img src="https://placehold.co/600x300/818cf8/ffffff?text=Sales+Performance" alt="Power BI Project" class="w-full h-48 object-cover">
+                    <div class="p-6">
+                        <h3 class="text-xl font-bold text-gray-900 dark:text-gray-100 mb-2">Sales Performance Dashboard</h3>
+                        <p class="text-gray-600 dark:text-gray-400 text-sm mb-4">Designed and implemented a dynamic Power BI dashboard to visualize sales data for a retail company. The report provided real-time insights into key performance indicators, enabling leadership to make data-driven decisions and optimize sales strategies, leading to a 10% increase in monthly revenue.</p>
+                         <div class="flex items-center space-x-2">
+                            <a href="#" class="inline-block px-4 py-2 bg-indigo-50 dark:bg-gray-700 text-indigo-600 dark:text-purple-400 rounded-full text-sm font-semibold hover:bg-indigo-100 dark:hover:bg-gray-600 transition-colors duration-200">View Project</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Contact Section -->
+        <section id="contact" class="py-20 md:py-24">
+            <h2 class="text-4xl font-bold text-center mb-16 section-heading mx-auto">Get In Touch</h2>
+            <div class="max-w-xl mx-auto p-8 card rounded-xl">
+                <p class="text-lg text-center mb-8 text-gray-700 dark:text-gray-300">
+                    I'm always open to new opportunities and collaborations. Feel free to reach out to discuss how I can help.
+                </p>
+                <form class="space-y-6">
+                    <div>
+                        <label for="name" class="block text-gray-700 dark:text-gray-300 font-semibold mb-2">Name</label>
+                        <input type="text" id="name" name="name" class="w-full px-4 py-3 rounded-lg bg-gray-100 dark:bg-gray-700 text-gray-900 dark:text-gray-100 border border-gray-300 dark:border-gray-600 focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500 transition-all duration-200">
+                    </div>
+                    <div>
+                        <label for="email" class="block text-gray-700 dark:text-gray-300 font-semibold mb-2">Email</label>
+                        <input type="email" id="email" name="email" class="w-full px-4 py-3 rounded-lg bg-gray-100 dark:bg-gray-700 text-gray-900 dark:text-gray-100 border border-gray-300 dark:border-gray-600 focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500 transition-all duration-200">
+                    </div>
+                    <div>
+                        <label for="message" class="block text-gray-700 dark:text-gray-300 font-semibold mb-2">Message</label>
+                        <textarea id="message" name="message" rows="4" class="w-full px-4 py-3 rounded-lg bg-gray-100 dark:bg-gray-700 text-gray-900 dark:text-gray-100 border border-gray-300 dark:border-gray-600 focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500 transition-all duration-200"></textarea>
+                    </div>
+                    <button type="submit" class="w-full px-6 py-3 btn-primary rounded-lg font-bold">Send Message</button>
+                </form>
+            </div>
+        </section>
+    </main>
+
+    <!-- Footer -->
+    <footer class="bg-gray-900 text-gray-400 py-8 transition-colors duration-300">
+        <div class="container mx-auto text-center text-sm">
+            <p class="mb-4">&copy; 2024 Bhupendra Kumar Wayam. All rights reserved.</p>
+            <div class="flex justify-center space-x-6">
+                <a href="#" class="hover:text-white transition-colors duration-200">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-linkedin"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"/><rect width="4" height="12" x="2" y="9"/><circle cx="4" cy="4" r="2"/></svg>
+                </a>
+                <a href="#" class="hover:text-white transition-colors duration-200">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-github"><path d="M15 22s-4 0-5-3c0 0-1-1-1-2.5a4.5 4.5 0 0 1 1-2c0 0-1-1-2-3.5 0 0-.5-1 .5-1.5 0 0 1 0 2 1.5 0 0 1 2 2 1 0 0 1 2 1 1 0 2-1 2-2 0-.5-1-1-1-2a4 4 0 0 1-1.5-3c.5-1 0-1.5-.5-1.5 0 0-1 .5-1.5 1s-1 .5-1.5.5c-1 0-1-1-1-1.5 0-1 1-1 1.5-1.5S10 2 12 2a10 10 0 0 1 10 10c0 4.5-3 8-5 9 0 0-1 0-2 0s-2-1-2-1.5c0-.5-.5-1-1-1-1 0-1 1-1.5 1-1 0-2-1-2-1.5c-.5-.5-1-1-1-1.5s-1-1-1-1.5c-1 0-1.5.5-2 1.5-1 1.5-1.5 2.5-1.5 2.5a4.5 4.5 0 0 1-1 2.5c-1 3-5 3-5 3"/></svg>
+                </a>
+                <a href="#" class="hover:text-white transition-colors duration-200">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-twitter"><path d="M22 4s-1 1-4 1c-1.5 0-3-1-3-2s-1.5-2-3-2c-1.5 0-3 1-3 2s-1.5 2-3 2c-1.5 0-3-1-4-1"/><path d="M11 19c3.314 0 6-2.686 6-6s-2.686-6-6-6-6 2.686-6 6 2.686 6 6 6z"/><path d="M2 12h20"/><path d="M12 2l-2 10 10 2"/><path d="M12 22l-2-10 10-2"/></svg>
+                </a>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Scripts -->
+    <script>
+        // Toggle mobile menu visibility
+        const menuButton = document.getElementById('menu-button');
+        const mobileMenu = document.getElementById('mobile-menu');
+        menuButton.addEventListener('click', () => {
+            mobileMenu.classList.toggle('hidden');
+        });
+
+        // Close mobile menu when a link is clicked
+        const mobileMenuLinks = mobileMenu.querySelectorAll('a');
+        mobileMenuLinks.forEach(link => {
+            link.addEventListener('click', () => {
+                mobileMenu.classList.add('hidden');
+            });
+        });
+
+        // Dark mode toggle
+        const themeToggle = document.getElementById('theme-toggle');
+        const html = document.documentElement;
+        const sunIcon = document.getElementById('sun-icon');
+        const moonIcon = document.getElementById('moon-icon');
+
+        themeToggle.addEventListener('click', () => {
+            html.classList.toggle('dark');
+            sunIcon.classList.toggle('hidden');
+            moonIcon.classList.toggle('hidden');
+        });
+        
+        // Initialize Lucide icons
+        lucide.createIcons();
+    </script>
+</body>
+</html>
